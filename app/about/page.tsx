@@ -1,7 +1,6 @@
 import Scene from "../Scene";
 import Reveal from "../Reveal";
 import Ticker from "../Ticker";
-import DotPortrait from "../DotPortrait";
 
 export const metadata = {
   title: "About | Abdul Hayee",
@@ -130,7 +129,7 @@ export default function AboutPage() {
                 </div>
 
                 <aside className="ab-card reveal">
-                  <DotPortrait />
+                  <div className="ab-photo" role="img" aria-label="Portrait of Abdul Hayee" />
                   <div className="ab-glance">
                     <div className="ab-k">AT A GLANCE</div>
                     {glance.map(([k, v]) => (
