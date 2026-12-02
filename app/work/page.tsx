@@ -129,8 +129,26 @@ export default function WorkPage() {
           {GROUPS.map((g) => (
             <section className="s wk-sec" id={g.id} key={g.id}>
               <div className="inner">
-                <div className="ab-label reveal"><i>{g.n}</i> / {g.label.toUpperCase()}</div>
-                <p className="wk-blurb reveal">{g.blurb}</p>
+                <div className="wk-head reveal">
+                  <div className="wk-stack" aria-hidden="true">
+                    {g.items.filter((i) => i.img).slice(0, 5).map((i, k) => (
+                      <img className={`wk-sc wk-sc${k}`} src={i.img} alt="" loading="lazy" key={i.name} />
+                    ))}
+                    <div className="wk-folder">
+                      <i className="wk-tab" />
+                      <span className="wk-fl">{g.label}</span>
+                      <span className="wk-fc">{g.items.length} {g.items.length === 1 ? "project" : "projects"}</span>
+                    </div>
+                  </div>
+                  <div className="wk-info">
+                    <div className="eyebrow">{g.n} / Stack</div>
+                    <h2>{g.label}</h2>
+                    <p className="wk-blurb">{g.blurb}</p>
+                    <div className="wk-meta">
+                      {Array.from(new Set(g.items.flatMap((i) => i.tags))).slice(0, 6).map((t) => <span key={t}>{t}</span>)}
+                    </div>
+                  </div>
+                </div>
                 <div className="wk-grid">
                   {g.items.map((it) => {
                     const body = (
