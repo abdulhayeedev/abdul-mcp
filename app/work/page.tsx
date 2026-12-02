@@ -37,8 +37,8 @@ const GROUPS: Group[] = [
       site("raumausstatter-dieckmann.de", "/site-dieckmann.jpg", ["WordPress", "PHP"]),
       site("lapptops.net", "/site-lapptops.jpg", ["WordPress", "PHP"]),
       site("fundmydeductible.com", "/site-fundmydeductible.jpg", ["WordPress"]),
-      { name: "WooCommerce store", text: "Store with 50,000+ products, including a custom theme and plugins.", tags: ["WooCommerce", "PHP"] },
-      { name: "WordPress AI chatbot plugin", text: "Chatbot plugin that answers customer questions on the site.", tags: ["WordPress", "PHP", "AI"] },
+      { name: "WooCommerce store", img: "/thumb-woocommerce.jpg", text: "Store with 50,000+ products, including a custom theme and plugins.", tags: ["WooCommerce", "PHP"] },
+      { name: "WordPress AI chatbot plugin", img: "/thumb-chatbot.jpg", text: "Chatbot plugin that answers customer questions on the site.", tags: ["WordPress", "PHP", "AI"] },
     ],
   },
   {
@@ -50,9 +50,9 @@ const GROUPS: Group[] = [
       site("chipsa.design", "/site-chipsa.jpg", ["Next.js", "React"]),
       site("maderaresidential.com", "/site-madera.jpg", ["React", "Next.js"]),
       site("skillwisedriving.co.uk", "/site-skillwise.jpg", ["React 19", "TanStack Start", "TypeScript", "Tailwind"]),
-      { name: "POS systems", text: "Browser-based point-of-sale tools for small businesses.", tags: ["React", "TypeScript"] },
-      { name: "Timesheet app", text: "Check-in and check-out tracker on Supabase with row-level security.", tags: ["React", "Supabase"] },
-      { name: "Client websites", text: "React and TanStack front ends for small business clients.", tags: ["React", "TanStack"] },
+      { name: "POS systems", img: "/thumb-pos.jpg", text: "Browser-based point-of-sale tools for small businesses.", tags: ["React", "TypeScript"] },
+      { name: "Timesheet app", img: "/thumb-timesheet.jpg", text: "Check-in and check-out tracker on Supabase with row-level security.", tags: ["React", "Supabase"] },
+      { name: "Client websites", img: "/thumb-clients.jpg", text: "React and TanStack front ends for small business clients.", tags: ["React", "TanStack"] },
     ],
   },
   {
@@ -71,10 +71,10 @@ const GROUPS: Group[] = [
     label: "Python, AI and open source",
     blurb: "Chatbots, agents and command-line tools on GitHub.",
     items: [
-      { name: "price_matcher", href: "https://github.com/abdulhayeedev/price-matcher", text: "Python CLI that scrapes product catalogues and matches prices across websites by SKU, MPN or fuzzy title. Used to compare Arrow Engineering against a competitor, with a searchable HTML report.", tags: ["Python", "Web scraping", "CLI"] },
-      { name: "Rag-based-Chatbot", href: "https://github.com/abdulhayeedev/Rag-based-Chatbot", text: "Retrieval-augmented chatbot over your own documents.", tags: ["Python", "RAG"] },
-      { name: "Personal MCP server", href: "https://github.com/abdulhayeedev/abdul-mcp", text: "This site is also an MCP server that AI assistants can query about me.", tags: ["TypeScript", "MCP"] },
-      { name: "WordPress AI chatbot plugin", text: "Chatbot plugin that answers customer questions on the site.", tags: ["WordPress", "PHP", "AI"] },
+      { name: "price_matcher", img: "/thumb-pricematcher.jpg", href: "https://github.com/abdulhayeedev/price-matcher", text: "Python CLI that scrapes product catalogues and matches prices across websites by SKU, MPN or fuzzy title. Used to compare Arrow Engineering against a competitor, with a searchable HTML report.", tags: ["Python", "Web scraping", "CLI"] },
+      { name: "Rag-based-Chatbot", img: "/thumb-rag.jpg", href: "https://github.com/abdulhayeedev/Rag-based-Chatbot", text: "Retrieval-augmented chatbot over your own documents.", tags: ["Python", "RAG"] },
+      { name: "Personal MCP server", img: "/thumb-mcp.jpg", href: "https://github.com/abdulhayeedev/abdul-mcp", text: "This site is also an MCP server that AI assistants can query about me.", tags: ["TypeScript", "MCP"] },
+      { name: "WordPress AI chatbot plugin", img: "/thumb-chatbot.jpg", text: "Chatbot plugin that answers customer questions on the site.", tags: ["WordPress", "PHP", "AI"] },
     ],
   },
 ];
