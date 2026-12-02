@@ -40,7 +40,7 @@ export default function ContactPage() {
           <div className="inner">
             <a className="logo" href="/">abdulhayeebuilds</a>
             <nav className="nav">
-              <a href="/#work">Work</a>
+              <a href="/work">Work</a>
               <a href="/about">About</a>
               <a href="/#skills">Skills</a>
               <a href="/contact" aria-current="page">Contact</a>
