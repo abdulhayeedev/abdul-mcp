@@ -20,14 +20,14 @@ const soapstones = site("soapstones.com", "https://www.soapstones.com", "/site-s
 const sheds = site("shedsunlimited.net", "https://shedsunlimited.net", "/site-sheds.jpg", ["WordPress", "PHP"]);
 const dieckmann = site("raumausstatter-dieckmann.de", "https://raumausstatter-dieckmann.de", "/site-dieckmann.jpg", ["WordPress", "PHP"]);
 
-const woo: Item = { name: "WooCommerce store", text: "Store with 50,000+ products, including a custom theme and plugins.", tags: ["WooCommerce", "PHP"] };
-const wpbot: Item = { name: "WordPress AI chatbot plugin", text: "Chatbot plugin that answers customer questions on the site.", tags: ["WordPress", "PHP", "AI"] };
-const rag: Item = { name: "Rag-based-Chatbot", text: "Retrieval-augmented chatbot over your own documents.", href: "https://github.com/abdulhayeedev/Rag-based-Chatbot", tags: ["Python", "RAG"] };
-const mcp: Item = { name: "Personal MCP server", text: "This site is also an MCP server that AI assistants can query about me.", href: "https://github.com/abdulhayeedev/abdul-mcp", tags: ["TypeScript", "MCP"] };
-const pricematcher: Item = { name: "price_matcher", text: "Python CLI that scrapes product catalogues and matches prices across websites by SKU, MPN or fuzzy title.", href: "https://github.com/abdulhayeedev/price-matcher", tags: ["Python", "Web scraping", "CLI"] };
-const timesheet: Item = { name: "Timesheet app", text: "Check-in and check-out tracker on Supabase with row-level security.", tags: ["React", "Supabase"] };
-const pos: Item = { name: "POS systems", text: "Browser-based point-of-sale tools for small businesses.", tags: ["React", "TypeScript"] };
-const clients: Item = { name: "Client websites", text: "React and TanStack front ends for small business clients.", tags: ["React", "TanStack"] };
+const woo: Item = { name: "WooCommerce store", img: "/thumb-woocommerce.jpg", text: "Store with 50,000+ products, including a custom theme and plugins.", tags: ["WooCommerce", "PHP"] };
+const wpbot: Item = { name: "WordPress AI chatbot plugin", img: "/thumb-chatbot.jpg", text: "Chatbot plugin that answers customer questions on the site.", tags: ["WordPress", "PHP", "AI"] };
+const rag: Item = { name: "Rag-based-Chatbot", img: "/thumb-rag.jpg", text: "Retrieval-augmented chatbot over your own documents.", href: "https://github.com/abdulhayeedev/Rag-based-Chatbot", tags: ["Python", "RAG"] };
+const mcp: Item = { name: "Personal MCP server", img: "/thumb-mcp.jpg", text: "This site is also an MCP server that AI assistants can query about me.", href: "https://github.com/abdulhayeedev/abdul-mcp", tags: ["TypeScript", "MCP"] };
+const pricematcher: Item = { name: "price_matcher", img: "/thumb-pricematcher.jpg", text: "Python CLI that scrapes product catalogues and matches prices across websites by SKU, MPN or fuzzy title.", href: "https://github.com/abdulhayeedev/price-matcher", tags: ["Python", "Web scraping", "CLI"] };
+const timesheet: Item = { name: "Timesheet app", img: "/thumb-timesheet.jpg", text: "Check-in and check-out tracker on Supabase with row-level security.", tags: ["React", "Supabase"] };
+const pos: Item = { name: "POS systems", img: "/thumb-pos.jpg", text: "Browser-based point-of-sale tools for small businesses.", tags: ["React", "TypeScript"] };
+const clients: Item = { name: "Client websites", img: "/thumb-clients.jpg", text: "React and TanStack front ends for small business clients.", tags: ["React", "TanStack"] };
 
 const humanizer: Item = { name: "My Humanizer", text: "Browser tool that cleans up AI-sounding text: stock phrases, em dashes and long sentences. Runs fully client-side.", img: "/site-humanizer.jpg", tags: ["HTML", "CSS", "JavaScript"] };
 
