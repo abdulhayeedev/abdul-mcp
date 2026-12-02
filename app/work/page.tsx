@@ -68,9 +68,10 @@ const GROUPS: Group[] = [
   {
     id: "ai",
     n: "05",
-    label: "AI and open source",
-    blurb: "Chatbots, agents and tools on GitHub.",
+    label: "Python, AI and open source",
+    blurb: "Chatbots, agents and command-line tools on GitHub.",
     items: [
+      { name: "price_matcher", href: "https://github.com/abdulhayeedev/price-matcher", text: "Python CLI that scrapes product catalogues and matches prices across websites by SKU, MPN or fuzzy title. Used to compare Arrow Engineering against a competitor, with a searchable HTML report.", tags: ["Python", "Web scraping", "CLI"] },
       { name: "Rag-based-Chatbot", href: "https://github.com/abdulhayeedev/Rag-based-Chatbot", text: "Retrieval-augmented chatbot over your own documents.", tags: ["Python", "RAG"] },
       { name: "Personal MCP server", href: "https://github.com/abdulhayeedev/abdul-mcp", text: "This site is also an MCP server that AI assistants can query about me.", tags: ["TypeScript", "MCP"] },
       { name: "WordPress AI chatbot plugin", text: "Chatbot plugin that answers customer questions on the site.", tags: ["WordPress", "PHP", "AI"] },
@@ -114,7 +115,7 @@ export default function WorkPage() {
               <div className="eyebrow reveal">Work</div>
               <h1 className="wk-title reveal">Everything I&apos;ve built, in one place.</h1>
               <p className="wk-lead reveal">
-                {total} projects across Shopify, WordPress and WooCommerce, React and Next.js, plain HTML and AI tools.
+                {total} projects across Shopify, WordPress and WooCommerce, React and Next.js, plain HTML, Python and AI tools.
                 Live sites open in a new tab.
               </p>
               <nav className="wk-jump reveal" aria-label="Jump to a stack">
