@@ -24,6 +24,13 @@ const GROUPS: Group[] = [
       site("fybellebeauty.com", "/site-fybelle.jpg", ["Shopify"]),
       site("cookiechips.com", "/site-cookiechips.jpg", ["Shopify"]),
       site("active-hop.com", "/site-activehop.jpg", ["Shopify"], "https://www.active-hop.com"),
+      site("hiutdenim.co.uk", "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fhiutdenim.co.uk%2F?w=1200&h=750", ["Shopify"], "https://hiutdenim.co.uk"),
+      site("tentree.com", "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fwww.tentree.com%2F?w=1200&h=750", ["Shopify"], "https://www.tentree.com"),
+      site("goodfair.com", "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fwww.goodfair.com%2F?w=1200&h=750", ["Shopify"], "https://www.goodfair.com"),
+      site("kirrinfinch.com", "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fkirrinfinch.com%2F?w=1200&h=750", ["Shopify"], "https://kirrinfinch.com"),
+      site("beefcakeswimwear.com", "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fwww.beefcakeswimwear.com%2F?w=1200&h=750", ["Shopify"], "https://www.beefcakeswimwear.com"),
+      site("suta.in", "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fsuta.in%2F?w=1200&h=750", ["Shopify"], "https://suta.in"),
+      site("uppercasemagazine.com", "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fuppercasemagazine.com%2F?w=1200&h=750", ["Shopify"], "https://uppercasemagazine.com"),
     ],
   },
   {
