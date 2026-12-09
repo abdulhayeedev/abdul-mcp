@@ -77,7 +77,8 @@ export default function Folders() {
     }
     setOpen(id);
     window.setTimeout(() => {
-      root.current?.querySelector(".fpanel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const reduce = window.matchMedia("(max-width: 820px)").matches;
+      root.current?.querySelector(".fpanel")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
     }, 120);
   };
 
@@ -126,7 +127,7 @@ export default function Folders() {
             {cur.items.map((it, i) => {
               const body = (
                 <>
-                  {it.img && <img src={it.img} alt={`Homepage of ${it.name}`} loading="lazy" />}
+                  {it.img && <img src={it.img} alt={`Homepage of ${it.name}`} decoding="async" />}
                   <span className="fbody">
                     <span className="fname"><b>{it.name}</b>{it.href && <i>↗</i>}</span>
                     {it.text && <span className="ftxt">{it.text}</span>}
