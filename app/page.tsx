@@ -15,6 +15,10 @@ const services = [
   { n: "02", name: "WordPress themes & plugins", text: "Custom themes and plugins built around how your business actually works, not an off-the-shelf template.", tags: ["WordPress", "PHP", "Elementor"] },
   { n: "03", name: "AI agents & chatbots", text: "Chatbots that answer from your own content, and MCP servers so AI assistants can use your data.", tags: ["RAG", "LLM", "MCP"] },
   { n: "04", name: "Web apps & internal tools", text: "React front ends, POS systems and tracking tools with a Supabase back end.", tags: ["React", "TypeScript", "Supabase"] },
+  { n: "05", name: "UI/UX & graphic design", text: "Interfaces and brand visuals designed in Figma and Adobe XD, then built so the live site matches the design.", tags: ["Figma", "Adobe XD", "UI/UX"] },
+  { n: "06", name: "SEO & site speed", text: "Catalogue and technical SEO, Core Web Vitals and tracking set up with Google Analytics and Search Console.", tags: ["SEO", "Performance", "Analytics"] },
+  { n: "07", name: "Automation & integrations", text: "Python and Flask tools, REST API integrations and scrapers that take repetitive work off your team.", tags: ["Python", "Flask", "REST APIs"] },
+  { n: "08", name: "Migrations & maintenance", text: "Moving sites and PHP apps to new servers, plus ongoing fixes, updates and support for live stores.", tags: ["PHP", "Hosting", "Support"] },
 ];
 
 const stack = [
