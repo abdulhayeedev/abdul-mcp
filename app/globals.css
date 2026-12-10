@@ -670,3 +670,24 @@ button.wk-stack:focus-visible{outline:2px solid var(--accent);outline-offset:8px
   .wk-side{position:static;flex-direction:row;overflow-x:auto;padding:8px 2px 12px;gap:8px;scrollbar-width:none}
   .wk-mini{flex:none}
 }
+
+/* sidebar folders: project thumbnails peek out of the top, glass in front */
+.wk-side{gap:30px;padding-top:26px}
+.wk-mini{position:relative;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:14px 16px}
+.wk-mini:hover{transform:translateY(-2px)}
+.wk-mini-glass{position:absolute;inset:0;z-index:1;border-radius:6px 16px 16px 16px;border:1px solid rgba(255,255,255,.22);background:linear-gradient(150deg,rgba(134,239,172,.22),rgba(20,70,48,.5));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .2s,box-shadow .2s}
+.wk-mini.is-active .wk-mini-glass{border-color:var(--accent);background:linear-gradient(150deg,rgba(134,239,172,.38),rgba(20,70,48,.62));box-shadow:0 0 22px rgba(0,255,65,.16)}
+.wk-mini:hover .wk-mini-glass{border-color:rgba(134,239,172,.55)}
+.wk-mini.is-active{background:none;box-shadow:none}
+.wk-mini-ico,.wk-mini-t{position:relative;z-index:2}
+.wk-mp{position:absolute;z-index:0;top:-22px;width:54%;height:60px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 14px rgba(0,0,0,.5);background:#0b0f0c;transition:transform .35s var(--ease)}
+.wk-mp0{left:4%;transform:rotate(-7deg)}
+.wk-mp1{left:24%;top:-27px;transform:rotate(2deg);z-index:0}
+.wk-mp2{left:44%;transform:rotate(8deg)}
+.wk-mini:hover .wk-mp0{transform:translateY(-4px) rotate(-9deg)}
+.wk-mini:hover .wk-mp1{transform:translateY(-5px) rotate(3deg)}
+.wk-mini:hover .wk-mp2{transform:translateY(-4px) rotate(10deg)}
+@media(max-width:820px){.wk-side{gap:14px;padding-top:30px}.wk-mini{min-width:190px}}
+.wk-side{gap:38px;padding-top:34px}
+.wk-mp{top:-32px}
+.wk-mp1{top:-38px}
