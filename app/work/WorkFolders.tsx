@@ -1,18 +1,10 @@
 "use client";
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Group } from "./WorkGroup";
 
 export default function WorkFolders({ groups }: { groups: Group[] }) {
   const [open, setOpen] = useState<string | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const [cols, setCols] = useState(3);
-
-  useEffect(() => {
-    const calc = () => setCols(window.innerWidth > 900 ? 3 : window.innerWidth > 520 ? 2 : 1);
-    calc();
-    window.addEventListener("resize", calc);
-    return () => window.removeEventListener("resize", calc);
-  }, []);
 
   useEffect(() => {
     const sync = () => {
@@ -24,9 +16,10 @@ export default function WorkFolders({ groups }: { groups: Group[] }) {
     return () => window.removeEventListener("hashchange", sync);
   }, [groups]);
 
+  // cards start inside the folder that was clicked, then fly out to their places
   useLayoutEffect(() => {
     if (!open || !panelRef.current) return;
-    const folder = document.querySelector<HTMLElement>(`#${open} .wk-folder`);
+    const folder = document.querySelector<HTMLElement>(`.wk-side [data-id="${open}"]`);
     if (!folder) return;
     const f = folder.getBoundingClientRect();
     const cards = Array.from(panelRef.current.querySelectorAll<HTMLElement>(".wk-card"));
@@ -38,67 +31,64 @@ export default function WorkFolders({ groups }: { groups: Group[] }) {
       c.style.setProperty("--fy", `${f.top + f.height / 2 - (r.top + r.height / 2)}px`);
       c.style.animation = "";
     });
-  }, [open, cols]);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
-    const t = window.setTimeout(() => panelRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 80);
+    const t = window.setTimeout(() => {
+      const el = document.getElementById("stacks");
+      if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
     return () => window.clearTimeout(t);
   }, [open]);
 
   const cur = groups.find((g) => g.id === open);
-  const curIdx = groups.findIndex((g) => g.id === open);
-  const beforeIdx = curIdx < 0 ? -1 : Math.floor(curIdx / cols) * cols;
+  const countOf = (g: Group) => `${g.items.length} ${g.items.length === 1 ? "project" : "projects"}`;
 
-  const panelEl = cur && (
-          <div className="wk-open is-open" id="wk-panel" ref={panelRef} key={cur.id}>
-            <div className="wk-open-head">
-              <span>~/{cur.id}/</span>
-              <span>{cur.items.length} {cur.items.length === 1 ? "item" : "items"}</span>
-              <button type="button" className="fclose" onClick={() => setOpen(null)} aria-label="Close folder">×</button>
-            </div>
-            <div className="wk-grid">
-              {cur.items.map((it, k) => {
-                const body = (
-                  <>
-                    {it.img ? <img src={it.img} alt={`Homepage of ${it.name}`} decoding="async" /> : <span className="wk-noimg" aria-hidden="true">{"</>"}</span>}
-                    <span className="wk-body">
-                      <span className="wk-name"><b>{it.name}</b>{it.href && <i>↗</i>}</span>
-                      {it.text && <span className="wk-txt">{it.text}</span>}
-                      <span className="wk-tags">{it.tags.map((t) => <span key={t}>{t}</span>)}</span>
-                    </span>
-                  </>
-                );
-                const style = { ["--d" as string]: `${Math.min(k, 6) * 50}ms` } as React.CSSProperties;
-                return it.href ? (
-                  <a className="wk-card" style={style} href={it.href} target="_blank" rel="noopener noreferrer" key={it.name}>{body}</a>
-                ) : (
-                  <div className="wk-card" style={style} key={it.name}>{body}</div>
-                );
-              })}
-            </div>
-          </div>
-        );
-
+  const cards = cur && (
+    <div className="wk-open is-open" id="wk-panel" ref={panelRef} key={cur.id}>
+      <div className="wk-open-head">
+        <span>~/{cur.id}/</span>
+        <span>{cur.items.length} {cur.items.length === 1 ? "item" : "items"}</span>
+        <button type="button" className="fclose" onClick={() => setOpen(null)} aria-label="Close folder">×</button>
+      </div>
+      <div className="wk-grid">
+        {cur.items.map((it, k) => {
+          const body = (
+            <>
+              {it.img ? <img src={it.img} alt={`Homepage of ${it.name}`} decoding="async" /> : <span className="wk-noimg" aria-hidden="true">{"</>"}</span>}
+              <span className="wk-body">
+                <span className="wk-name"><b>{it.name}</b>{it.href && <i>↗</i>}</span>
+                {it.text && <span className="wk-txt">{it.text}</span>}
+                <span className="wk-tags">{it.tags.map((t) => <span key={t}>{t}</span>)}</span>
+              </span>
+            </>
+          );
+          const style = { ["--d" as string]: `${Math.min(k, 6) * 50}ms` } as React.CSSProperties;
+          return it.href ? (
+            <a className="wk-card" style={style} href={it.href} target="_blank" rel="noopener noreferrer" key={it.name}>{body}</a>
+          ) : (
+            <div className="wk-card" style={style} key={it.name}>{body}</div>
+          );
+        })}
+      </div>
+    </div>
+  );
 
   return (
     <section className="s wk-sec" id="stacks">
       <div className="inner">
-        <div className="wk-row reveal">
-          {groups.map((g, gi) => {
-            const count = `${g.items.length} ${g.items.length === 1 ? "project" : "projects"}`;
-            const isOpen = open === g.id;
-            return (
-              <Fragment key={g.id}>
-              {gi === beforeIdx && panelEl}
-              <div className={`wk-cell${isOpen ? " is-open" : ""}`} id={g.id}>
+        {!cur ? (
+          <div className="wk-row reveal">
+            {groups.map((g) => (
+              <div className="wk-cell" id={g.id} key={g.id}>
                 <button
                   type="button"
                   className="wk-stack"
-                  aria-expanded={isOpen}
+                  aria-expanded={false}
                   aria-controls="wk-panel"
-                  aria-label={`${isOpen ? "Close" : "Open"} ${g.label} folder, ${count}`}
-                  onClick={() => setOpen(isOpen ? null : g.id)}
+                  aria-label={`Open ${g.label} folder, ${countOf(g)}`}
+                  onClick={() => setOpen(g.id)}
                 >
                   {g.items.filter((i) => i.img).slice(0, 5).map((i, k) => (
                     <img className={`wk-sc wk-sc${k}`} src={i.img} alt="" loading="lazy" key={i.name} />
@@ -106,17 +96,40 @@ export default function WorkFolders({ groups }: { groups: Group[] }) {
                   <span className="wk-folder">
                     <i className="wk-tab" />
                     <span className="wk-fl">{g.label}</span>
-                    <span className="wk-fc">{count}</span>
-                    <span className="wk-fa">{isOpen ? "Close" : "Open"}<b aria-hidden="true">{isOpen ? "−" : "+"}</b></span>
+                    <span className="wk-fc">{countOf(g)}</span>
+                    <span className="wk-fa">Open<b aria-hidden="true">+</b></span>
                   </span>
                 </button>
                 <p className="wk-blurb">{g.blurb}</p>
               </div>
-              </Fragment>
-            );
-          })}
-        </div>
-
+            ))}
+          </div>
+        ) : (
+          <div className="wk-split">
+            <nav className="wk-side" aria-label="Stacks">
+              {groups.map((g) => {
+                const active = g.id === cur.id;
+                return (
+                  <button
+                    type="button"
+                    className={`wk-mini${active ? " is-active" : ""}`}
+                    data-id={g.id}
+                    id={g.id}
+                    key={g.id}
+                    aria-expanded={active}
+                    aria-controls="wk-panel"
+                    aria-label={`${active ? "Close" : "Open"} ${g.label} folder, ${countOf(g)}`}
+                    onClick={() => setOpen(active ? null : g.id)}
+                  >
+                    <span className="wk-mini-ico" aria-hidden="true"><i /></span>
+                    <span className="wk-mini-t"><b>{g.label}</b><em>{countOf(g)}</em></span>
+                  </button>
+                );
+              })}
+            </nav>
+            {cards}
+          </div>
+        )}
       </div>
     </section>
   );
