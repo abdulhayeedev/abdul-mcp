@@ -33,6 +33,16 @@ export default function WorkFolders({ groups }: { groups: Group[] }) {
     });
   }, [open]);
 
+  // when folders close, the page gets shorter: bring the folders back into view
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (!open && wasOpen.current) {
+      const el = document.getElementById("stacks");
+      if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
+    }
+    wasOpen.current = !!open;
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
     const t = window.setTimeout(() => {
@@ -79,7 +89,7 @@ export default function WorkFolders({ groups }: { groups: Group[] }) {
     <section className="s wk-sec" id="stacks">
       <div className="inner">
         {!cur ? (
-          <div className="wk-row reveal">
+          <div className="wk-row">
             {groups.map((g) => (
               <div className="wk-cell" id={g.id} key={g.id}>
                 <button
