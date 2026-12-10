@@ -1,5 +1,5 @@
 "use client";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Group } from "./WorkGroup";
 
 export default function WorkFolders({ groups }: { groups: Group[] }) {
@@ -23,6 +23,22 @@ export default function WorkFolders({ groups }: { groups: Group[] }) {
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, [groups]);
+
+  useLayoutEffect(() => {
+    if (!open || !panelRef.current) return;
+    const folder = document.querySelector<HTMLElement>(`#${open} .wk-folder`);
+    if (!folder) return;
+    const f = folder.getBoundingClientRect();
+    const cards = Array.from(panelRef.current.querySelectorAll<HTMLElement>(".wk-card"));
+    cards.forEach((c) => (c.style.animation = "none"));
+    const rects = cards.map((c) => c.getBoundingClientRect());
+    cards.forEach((c, i) => {
+      const r = rects[i];
+      c.style.setProperty("--fx", `${f.left + f.width / 2 - (r.left + r.width / 2)}px`);
+      c.style.setProperty("--fy", `${f.top + f.height / 2 - (r.top + r.height / 2)}px`);
+      c.style.animation = "";
+    });
+  }, [open, cols]);
 
   useEffect(() => {
     if (!open) return;
