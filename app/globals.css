@@ -637,3 +637,10 @@ button.wk-stack:focus-visible{outline:2px solid var(--accent);outline-offset:8px
 .wk-cell .wk-fl{font-size:clamp(18px,1.9vw,24px);max-width:none}
 .wk-cell .wk-fa{margin-top:8px}
 .wk-row > .wk-open{grid-column:1/-1;margin-top:0}
+
+/* work: project cards fly out of the folder */
+.wk-open{position:relative;z-index:6;animation:wkopenfade .3s ease backwards}
+@keyframes wkopenfade{from{opacity:0}to{opacity:1}}
+.wk-open .wk-card{opacity:1;transform:none;animation:wkfly .7s cubic-bezier(.2,.9,.25,1.05) backwards;animation-delay:var(--d,0ms)}
+@keyframes wkfly{from{opacity:0;transform:translate(var(--fx,0px),var(--fy,-40px)) scale(.2) rotate(-6deg)}60%{opacity:1}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.wk-open,.wk-open .wk-card{animation:none}}
