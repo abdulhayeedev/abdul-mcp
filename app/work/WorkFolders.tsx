@@ -1,10 +1,18 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import type { Group } from "./WorkGroup";
 
 export default function WorkFolders({ groups }: { groups: Group[] }) {
   const [open, setOpen] = useState<string | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const [cols, setCols] = useState(3);
+
+  useEffect(() => {
+    const calc = () => setCols(window.innerWidth > 900 ? 3 : window.innerWidth > 520 ? 2 : 1);
+    calc();
+    window.addEventListener("resize", calc);
+    return () => window.removeEventListener("resize", calc);
+  }, []);
 
   useEffect(() => {
     const sync = () => {
@@ -23,41 +31,10 @@ export default function WorkFolders({ groups }: { groups: Group[] }) {
   }, [open]);
 
   const cur = groups.find((g) => g.id === open);
+  const curIdx = groups.findIndex((g) => g.id === open);
+  const afterIdx = curIdx < 0 ? -1 : Math.min(groups.length - 1, (Math.floor(curIdx / cols) + 1) * cols - 1);
 
-  return (
-    <section className="s wk-sec" id="stacks">
-      <div className="inner">
-        <div className="wk-row reveal">
-          {groups.map((g) => {
-            const count = `${g.items.length} ${g.items.length === 1 ? "project" : "projects"}`;
-            const isOpen = open === g.id;
-            return (
-              <div className={`wk-cell${isOpen ? " is-open" : ""}`} id={g.id} key={g.id}>
-                <button
-                  type="button"
-                  className="wk-stack"
-                  aria-expanded={isOpen}
-                  aria-controls="wk-panel"
-                  aria-label={`${isOpen ? "Close" : "Open"} ${g.label} folder, ${count}`}
-                  onClick={() => setOpen(isOpen ? null : g.id)}
-                >
-                  {g.items.filter((i) => i.img).slice(0, 5).map((i, k) => (
-                    <img className={`wk-sc wk-sc${k}`} src={i.img} alt="" loading="lazy" key={i.name} />
-                  ))}
-                  <span className="wk-folder">
-                    <i className="wk-tab" />
-                    <span className="wk-fl">{g.label}</span>
-                    <span className="wk-fc">{count}</span>
-                    <span className="wk-fa">{isOpen ? "Close" : "Open"}<b aria-hidden="true">{isOpen ? "−" : "+"}</b></span>
-                  </span>
-                </button>
-                <p className="wk-blurb">{g.blurb}</p>
-              </div>
-            );
-          })}
-        </div>
-
-        {cur && (
+  const panelEl = cur && (
           <div className="wk-open is-open" id="wk-panel" ref={panelRef} key={cur.id}>
             <div className="wk-open-head">
               <span>~/{cur.id}/</span>
@@ -85,7 +62,45 @@ export default function WorkFolders({ groups }: { groups: Group[] }) {
               })}
             </div>
           </div>
-        )}
+        );
+
+
+  return (
+    <section className="s wk-sec" id="stacks">
+      <div className="inner">
+        <div className="wk-row reveal">
+          {groups.map((g, gi) => {
+            const count = `${g.items.length} ${g.items.length === 1 ? "project" : "projects"}`;
+            const isOpen = open === g.id;
+            return (
+              <Fragment key={g.id}>
+              <div className={`wk-cell${isOpen ? " is-open" : ""}`} id={g.id}>
+                <button
+                  type="button"
+                  className="wk-stack"
+                  aria-expanded={isOpen}
+                  aria-controls="wk-panel"
+                  aria-label={`${isOpen ? "Close" : "Open"} ${g.label} folder, ${count}`}
+                  onClick={() => setOpen(isOpen ? null : g.id)}
+                >
+                  {g.items.filter((i) => i.img).slice(0, 5).map((i, k) => (
+                    <img className={`wk-sc wk-sc${k}`} src={i.img} alt="" loading="lazy" key={i.name} />
+                  ))}
+                  <span className="wk-folder">
+                    <i className="wk-tab" />
+                    <span className="wk-fl">{g.label}</span>
+                    <span className="wk-fc">{count}</span>
+                    <span className="wk-fa">{isOpen ? "Close" : "Open"}<b aria-hidden="true">{isOpen ? "−" : "+"}</b></span>
+                  </span>
+                </button>
+                <p className="wk-blurb">{g.blurb}</p>
+              </div>
+              {gi === afterIdx && panelEl}
+              </Fragment>
+            );
+          })}
+        </div>
+
       </div>
     </section>
   );
