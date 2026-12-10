@@ -1,7 +1,8 @@
 import Scene from "../Scene";
 import Reveal from "../Reveal";
 import Ticker from "../Ticker";
-import WorkGroup, { type Group } from "./WorkGroup";
+import { type Group } from "./WorkGroup";
+import WorkFolders from "./WorkFolders";
 
 export const metadata = {
   title: "Work | Abdul Hayee",
@@ -138,9 +139,7 @@ export default function WorkPage() {
             </div>
           </section>
 
-          {GROUPS.map((g) => (
-            <WorkGroup g={g} key={g.id} />
-          ))}
+          <WorkFolders groups={GROUPS} />
 
           <section className="s wk-sec">
             <div className="inner">
