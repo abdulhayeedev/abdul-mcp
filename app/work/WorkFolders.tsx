@@ -48,7 +48,7 @@ export default function WorkFolders({ groups }: { groups: Group[] }) {
 
   const cur = groups.find((g) => g.id === open);
   const curIdx = groups.findIndex((g) => g.id === open);
-  const afterIdx = curIdx < 0 ? -1 : Math.min(groups.length - 1, (Math.floor(curIdx / cols) + 1) * cols - 1);
+  const beforeIdx = curIdx < 0 ? -1 : Math.floor(curIdx / cols) * cols;
 
   const panelEl = cur && (
           <div className="wk-open is-open" id="wk-panel" ref={panelRef} key={cur.id}>
@@ -90,6 +90,7 @@ export default function WorkFolders({ groups }: { groups: Group[] }) {
             const isOpen = open === g.id;
             return (
               <Fragment key={g.id}>
+              {gi === beforeIdx && panelEl}
               <div className={`wk-cell${isOpen ? " is-open" : ""}`} id={g.id}>
                 <button
                   type="button"
@@ -111,7 +112,6 @@ export default function WorkFolders({ groups }: { groups: Group[] }) {
                 </button>
                 <p className="wk-blurb">{g.blurb}</p>
               </div>
-              {gi === afterIdx && panelEl}
               </Fragment>
             );
           })}
