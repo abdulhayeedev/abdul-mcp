@@ -651,3 +651,22 @@ button.wk-stack:focus-visible{outline:2px solid var(--accent);outline-offset:8px
 .wk-open-head{animation:wkopenfade .4s ease .25s backwards}
 .wk-open .wk-card{position:relative;z-index:31;animation:wkfly .85s cubic-bezier(.16,.9,.24,1) backwards;animation-delay:var(--d,0ms)}
 @keyframes wkfly{from{opacity:0;transform:translate(var(--fx,0px),var(--fy,-40px)) scale(.22) rotate(-8deg)}12%{opacity:1}to{opacity:1;transform:none}}
+
+/* work: open state = small folders in a sidebar, cards on the right */
+.wk-split{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.wk-side{position:sticky;top:96px;display:flex;flex-direction:column;gap:10px}
+.wk-mini{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:6px 16px 16px 16px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(150deg,rgba(134,239,172,.16),rgba(20,70,48,.4));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--text);transition:transform .25s var(--ease),border-color .2s,background .2s}
+.wk-mini:hover{transform:translateX(3px);border-color:rgba(134,239,172,.5)}
+.wk-mini:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wk-mini.is-active{border-color:var(--accent);background:linear-gradient(150deg,rgba(134,239,172,.34),rgba(20,70,48,.6));box-shadow:0 0 22px rgba(0,255,65,.14)}
+.wk-mini-ico{position:relative;flex:none;width:34px;height:26px;border-radius:3px 7px 7px 7px;border:1px solid rgba(255,255,255,.35);background:linear-gradient(150deg,rgba(134,239,172,.5),rgba(20,70,48,.7))}
+.wk-mini-ico i{position:absolute;left:-1px;top:-6px;width:14px;height:6px;border-radius:3px 3px 0 0;border:1px solid rgba(255,255,255,.35);border-bottom:0;background:rgba(134,239,172,.45)}
+.wk-mini-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wk-mini-t b{font-family:var(--display);font-weight:600;font-size:14px;line-height:1.15}
+.wk-mini-t em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.wk-split > .wk-open{border:0;background:none;padding:0;margin:0;z-index:30;animation:none;pointer-events:auto}
+@media(max-width:820px){
+  .wk-split{grid-template-columns:1fr}
+  .wk-side{position:static;flex-direction:row;overflow-x:auto;padding:8px 2px 12px;gap:8px;scrollbar-width:none}
+  .wk-mini{flex:none}
+}
