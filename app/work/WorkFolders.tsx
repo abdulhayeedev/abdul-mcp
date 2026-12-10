@@ -121,6 +121,10 @@ export default function WorkFolders({ groups }: { groups: Group[] }) {
                     aria-label={`${active ? "Close" : "Open"} ${g.label} folder, ${countOf(g)}`}
                     onClick={() => setOpen(active ? null : g.id)}
                   >
+                    {g.items.filter((i) => i.img).slice(0, 3).map((i, k) => (
+                      <img className={`wk-mp wk-mp${k}`} src={i.img} alt="" loading="lazy" key={i.name} />
+                    ))}
+                    <span className="wk-mini-glass" aria-hidden="true" />
                     <span className="wk-mini-ico" aria-hidden="true"><i /></span>
                     <span className="wk-mini-t"><b>{g.label}</b><em>{countOf(g)}</em></span>
                   </button>
