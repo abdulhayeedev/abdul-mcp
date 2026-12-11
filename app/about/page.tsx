@@ -188,14 +188,19 @@ export default function AboutPage() {
             <div className="inner">
               <div className="ab-label reveal"><i>02</i> / SKILLS</div>
               <div className="ab-skills">
-                {skills.map(([title, items]) => (
-                  <div className="ab-skill reveal" key={title}>
+                {skills.map(([title, items], idx) => (
+                  <div className="ab-skill reveal" key={title} style={{ ["--i" as string]: idx } as React.CSSProperties}>
+                    <div className="ab-sk-top">
+                      <i className="ab-sk-dot" aria-hidden="true" />
+                      <span className="ab-sk-n">{String(idx + 1).padStart(2, "0")}</span>
+                    </div>
                     <div className="ab-k">{title.toUpperCase()}</div>
                     <ul>
                       {items.map((i) => (
                         <li key={i}>{i}</li>
                       ))}
                     </ul>
+                    <div className="ab-sk-count">{items.length} tools</div>
                   </div>
                 ))}
               </div>
