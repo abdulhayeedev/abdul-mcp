@@ -35,6 +35,15 @@ const stats = [
   ["2", "computer science degrees"],
 ];
 
+const certs = [
+  ["Python", "Coursera", "2024"],
+  ["WordPress Fundamentals", "Yoast Academy", ""],
+  ["Ecommerce Management", "Digi Skills", "2022"],
+  ["Dropshipping", "Digi Skills", "2022"],
+  ["Web Development", "Digi Skills", "2019"],
+  ["Graphic Designing", "Digi Skills", "2019"],
+];
+
 const projects = [
   {
     n: "01",
@@ -208,6 +217,21 @@ export default function Home() {
                     <span>{t}</span>
                   </div>
                 ))}
+              </div>
+              <div className="card certs reveal">
+                <div className="certs-n">
+                  <b>{certs.length}</b>
+                  <span>certifications</span>
+                </div>
+                <ul className="certs-list">
+                  {certs.map(([name, by, year]) => (
+                    <li key={name}>
+                      <i aria-hidden="true" />
+                      <span className="c-name">{name}</span>
+                      <span className="c-by">{by}{year ? ` · ${year}` : ""}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </section>
