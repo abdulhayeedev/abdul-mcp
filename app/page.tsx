@@ -7,6 +7,8 @@ import Folders from "./Folders";
 import Ticker from "./Ticker";
 import { websites } from "./data";
 
+import { PROJECT_COUNT } from "./work/data";
+
 const SITE = "https://abdulhayee.vercel.app";
 const MCP_URL = SITE + "/api/mcp";
 
@@ -29,7 +31,7 @@ const stack = [
 ];
 
 const stats = [
-  ["50,000+", "products in one WooCommerce store"],
+  [String(PROJECT_COUNT), "projects shipped"],
   ["6+", "years shipping software"],
   ["12", "live MCP tools you can call"],
   ["2", "computer science degrees"],
