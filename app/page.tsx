@@ -31,7 +31,7 @@ const stack = [
 ];
 
 const stats = [
-  [String(PROJECT_COUNT), "projects shipped"],
+  [String(PROJECT_COUNT), "projects shipped", "and more in progress"],
   ["6+", "years shipping software"],
   ["12", "live MCP tools you can call"],
   ["2", "computer science degrees"],
@@ -213,10 +213,11 @@ export default function Home() {
               <div className="eyebrow reveal">By the numbers</div>
               <h2 className="reveal">Shipped, measured.</h2>
               <div className="grid g4">
-                {stats.map(([b, t]) => (
+                {stats.map(([b, t, note]) => (
                   <div className="card stat reveal" key={t}>
                     <b>{b}</b>
                     <span>{t}</span>
+                    {note && <em className="stat-note"><i aria-hidden="true" />{note}</em>}
                   </div>
                 ))}
               </div>
