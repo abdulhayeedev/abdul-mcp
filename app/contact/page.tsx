@@ -38,7 +38,7 @@ export default function ContactPage() {
         <Ticker />
         <header className="header">
           <div className="inner">
-            <a className="logo" href="/">abdulhayeebuilds</a>
+            <a className="logo" href="/">abdulhayeedev</a>
             <nav className="nav">
               <a href="/work">Work</a>
               <a href="/about">About</a>
