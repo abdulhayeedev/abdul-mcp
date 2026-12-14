@@ -3,6 +3,8 @@ import MobileMenu from "./MobileMenu";
 import MusicPlayer from "./MusicPlayer";
 
 export const metadata = {
+  metadataBase: new URL("https://abdulhayeedev.com"),
+  alternates: { canonical: "/" },
   title: "Abdul Hayee | Software Engineer, Manchester UK / Remote Worldwide",
   description:
     "Portfolio of Abdul Hayee, a software engineer in Manchester, working remotely worldwide, building WooCommerce stores, WordPress plugins and AI tools. Agent-ready: connect via MCP.",

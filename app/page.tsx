@@ -9,7 +9,7 @@ import { websites } from "./data";
 
 import { PROJECT_COUNT } from "./work/data";
 
-const SITE = "https://abdulhayee.vercel.app";
+const SITE = "https://abdulhayeedev.com";
 const MCP_URL = SITE + "/api/mcp";
 
 const services = [
@@ -136,7 +136,7 @@ export default function Home() {
 
         <header className="header">
           <div className="inner">
-            <a className="logo" href="#top">abdulhayeebuilds</a>
+            <a className="logo" href="#top">abdulhayeedev</a>
             <nav className="nav">
               <a href="/work">Work</a>
               <a href="/about">About</a>

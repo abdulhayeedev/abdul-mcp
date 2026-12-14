@@ -45,7 +45,7 @@ export const projects = [
 export const links = {
   github: "https://github.com/abdulhayeedev",
   linkedin: "https://www.linkedin.com/in/abdul-hayee1",
-  portfolio: "https://abdulhayee.vercel.app",
+  portfolio: "https://abdulhayeedev.com",
 };
 
 export const websites = [
@@ -82,12 +82,12 @@ export const faq = [
   { q: "Does Abdul work with AI?", a: "Yes. He has built a WordPress AI chatbot plugin and a RAG-based chatbot, and this very MCP server." },
   { q: "Where is Abdul based?", a: "Manchester, UK. Works remotely with clients worldwide." },
   { q: "How can I see Abdul's code?", a: "On GitHub at github.com/abdulhayeedev. The source of this MCP server is at github.com/abdulhayeedev/abdul-mcp." },
-  { q: "How do I connect to this MCP server?", a: "Add https://abdulhayee.vercel.app/api/mcp as a custom connector in Claude, an MCP server in ChatGPT developer mode, or a streamable-HTTP server in Cursor. No login is needed." },
+  { q: "How do I connect to this MCP server?", a: "Add https://abdulhayeedev.com/api/mcp as a custom connector in Claude, an MCP server in ChatGPT developer mode, or a streamable-HTTP server in Cursor. No login is needed." },
 ];
 
 export const cv = {
   fileName: "Abdul_Hayee_CV.pdf",
-  url: "https://abdulhayee.vercel.app/Abdul_Hayee_CV.pdf",
+  url: "https://abdulhayeedev.com/Abdul_Hayee_CV.pdf",
   summary:
     "Two-page CV covering my professional summary, experience (Arrow Engineering Components, VulcanTech UK, Techlio, Gigalabs), education (MSc and BSc Computer Science), skills and key projects.",
 };
