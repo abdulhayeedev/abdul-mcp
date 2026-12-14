@@ -25,7 +25,7 @@ export default function WorkPage() {
           <div className="inner">
             <a className="logo" href="/">abdulhayeedev</a>
             <nav className="nav">
-              <a href="/work" aria-current="page">Work</a>
+              <a href="/work" aria-current="page">Portfolio</a>
               <a href="/about">About</a>
               <a href="/#skills">Skills</a>
               <a href="/contact">Contact</a>
@@ -44,7 +44,7 @@ export default function WorkPage() {
         <main>
           <section className="s wk">
             <div className="inner">
-              <div className="eyebrow reveal">Work</div>
+              <div className="eyebrow reveal">Portfolio</div>
               <h1 className="wk-title reveal">Everything I&apos;ve built, in one place.</h1>
               <p className="wk-lead reveal">
                 {total} projects across Shopify, WordPress and WooCommerce, React and Next.js, plain HTML, Python and AI tools.
