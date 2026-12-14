@@ -47,12 +47,15 @@ export const GROUPS: Group[] = [
   {
     id: "react",
     n: "03",
-    label: "React and Next.js",
+    label: "React, Next.js and web apps",
     blurb: "Front ends and web apps for small businesses.",
     items: [
       site("chipsa.design", "/site-chipsa.jpg", ["Next.js", "React"]),
       site("maderaresidential.com", "/site-madera.jpg", ["React", "Next.js"]),
       site("skillwisedriving.co.uk", "/site-skillwise.jpg", ["React 19", "TanStack Start", "TypeScript", "Tailwind"]),
+      site("vcreative.net", "/site-vcreative.jpg", ["Angular", "Web app"]),
+      site("thecobuilders.com", "/thumb-cobuilders.jpg", ["Web app"], undefined, "Home cleaning marketplace with online booking."),
+      site("waybase.com", "/thumb-waybase.jpg", ["Web app"], undefined, "Task manager for people who lose track of time."),
       { name: "POS systems", img: "/thumb-pos.jpg", text: "Browser-based point-of-sale tools for small businesses.", tags: ["React", "TypeScript"] },
       { name: "Timesheet app", img: "/thumb-timesheet.jpg", text: "Check-in and check-out tracker on Supabase with row-level security.", tags: ["React", "Supabase"] },
       { name: "Client websites", img: "/thumb-clients.jpg", text: "React and TanStack front ends for small business clients.", tags: ["React", "TanStack"] },
@@ -65,6 +68,7 @@ export const GROUPS: Group[] = [
     blurb: "Hand-built sites and browser tools.",
     items: [
       site("vofspace.com", "/site-vofspace.jpg", ["HTML", "CSS", "JavaScript"]),
+      site("dotlogics.com", "/site-dotlogics.jpg", ["PHP", "Bootstrap", "jQuery", "GSAP"]),
       { name: "My Humanizer", img: "/site-humanizer.jpg", text: "Browser tool that cleans up AI-sounding text: stock phrases, em dashes and long sentences. Runs fully client-side.", tags: ["HTML", "CSS", "JavaScript"] },
     ],
   },
