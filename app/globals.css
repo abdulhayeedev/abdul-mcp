@@ -749,3 +749,4 @@ button.wk-stack:focus-visible{outline:2px solid var(--accent);outline-offset:8px
 .ct-status .bad{color:#ffb4a8}
 .ct-status .bad a{color:inherit;text-decoration:underline}
 .ct-actions .btn[disabled]{opacity:.6;cursor:progress}
+.ct-captcha{margin:6px 0 4px;min-height:78px}
