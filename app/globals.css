@@ -741,3 +741,11 @@ button.wk-stack:focus-visible{outline:2px solid var(--accent);outline-offset:8px
 .stat-note i{flex:none;width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:statpulse 2s infinite}
 @keyframes statpulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 @media(prefers-reduced-motion:reduce){.stat-note i{animation:none}}
+
+/* contact: send status */
+.ct-status{min-height:0}
+.ct-status p{margin:14px 0 0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;line-height:1.5}
+.ct-status .ok{color:#7dffa6}
+.ct-status .bad{color:#ffb4a8}
+.ct-status .bad a{color:inherit;text-decoration:underline}
+.ct-actions .btn[disabled]{opacity:.6;cursor:progress}
