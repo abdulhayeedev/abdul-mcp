@@ -9,7 +9,7 @@ export const metadata = {
     "Connect Abdul Hayee's portfolio to Claude, ChatGPT, Cursor or any MCP client. Read-only, no login, twelve tools.",
 };
 
-const MCP_URL = "https://abdulhayee.vercel.app/api/mcp";
+const MCP_URL = "https://abdulhayeedev.com/api/mcp";
 const CLAUDE_CODE = "claude mcp add --transport http abdulhayee " + MCP_URL;
 
 const cards = [
@@ -52,7 +52,7 @@ export default function McpPage() {
         <Ticker />
         <header className="header">
           <div className="inner">
-            <a className="logo" href="/">abdulhayeebuilds</a>
+            <a className="logo" href="/">abdulhayeedev</a>
             <nav className="nav">
               <a href="/work">Work</a>
               <a href="/about">About</a>
