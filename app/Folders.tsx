@@ -22,9 +22,9 @@ const skillwise = site("skillwisedriving.co.uk", "https://skillwisedriving.co.uk
 const madera = site("maderaresidential.com", "https://maderaresidential.com", "/site-madera.jpg", ["React", "Next.js"]);
 const vof = site("vofspace.com", "https://vofspace.com", "/site-vofspace.jpg", ["HTML", "CSS", "JavaScript"]);
 const fmd = site("fundmydeductible.com", "https://fundmydeductible.com", "/site-fundmydeductible.jpg", ["WordPress"]);
-const w0 = site("noguchi.org", "https://www.noguchi.org", "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fwww.noguchi.org%2F?w=1200&h=750", ["WordPress"]);
+const w0 = site("noguchi.org", "https://www.noguchi.org", "/thumb-noguchi.jpg", ["WordPress"]);
 const w1 = site("rollingstone.com", "https://www.rollingstone.com", "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fwww.rollingstone.com%2F?w=1200&h=750", ["WordPress"]);
-const w2 = site("knightfoundation.org", "https://knightfoundation.org", "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fknightfoundation.org%2F?w=1200&h=750", ["WordPress"]);
+const w2 = site("knightfoundation.org", "https://knightfoundation.org", "/thumb-knight.jpg", ["WordPress"]);
 const w3 = site("grist.org", "https://grist.org", "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fgrist.org%2F?w=1200&h=750", ["WordPress"]);
 const w4 = site("blog.mint.com", "http://blog.mint.com/blog/", "https://s.wordpress.com/mshots/v1/http%3A%2F%2Fblog.mint.com%2Fblog%2F?w=1200&h=750", ["WordPress"]);
 const vcreative = site("vcreative.net", "https://vcreative.net", "/site-vcreative.jpg", ["Angular", "Web app"]);
