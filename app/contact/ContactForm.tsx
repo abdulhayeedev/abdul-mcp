@@ -2,6 +2,8 @@
 import { useState } from "react";
 
 const EMAIL = "inputabdul@gmail.com";
+// Web3Forms access key. It is public by design: it only lets this form send mail to the address it was created for.
+const ACCESS_KEY = "d29ea647-2f45-413b-a760-1477ec86b44f";
 const WA = "447310679346";
 const TOPICS = ["Just saying hi", "A question", "Collaboration", "Feedback", "Something else"];
 
@@ -11,14 +13,49 @@ export default function ContactForm() {
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setF({ ...f, [k]: e.target.value });
 
-  const sendMail = (e: React.FormEvent) => {
-    e.preventDefault();
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  const mailtoFallback = () => {
     const subject = `${topic} - message from ${f.name}`;
     const body =
       `Hi Abdul,\n\n${f.message}\n\n---\nName: ${f.name}\nEmail: ${f.email}` +
       (f.company ? `\nCompany: ${f.company}` : "") +
       `\nWriting about: ${topic}`;
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const sendMail = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status === "sending") return;
+    const honeypot = (new FormData(e.currentTarget).get("botcheck") as string) || "";
+    if (honeypot) return; // a bot filled the hidden field
+    setStatus("sending");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          subject: `${topic} - message from ${f.name} (abdulhayeedev.com)`,
+          from_name: "abdulhayeedev.com contact form",
+          name: f.name,
+          email: f.email,
+          company: f.company || "-",
+          topic,
+          message: f.message,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success) {
+        setStatus("sent");
+        setF({ name: "", email: "", company: "", message: "" });
+        setTopic(TOPICS[0]);
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   };
 
   const sendWhatsApp = () => {
@@ -71,11 +108,23 @@ export default function ContactForm() {
         <textarea required rows={5} value={f.message} onChange={set("message")} placeholder="What would you like to ask or talk about?" />
       </label>
 
+      <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
+
       <div className="ct-actions">
-        <button type="submit" className="btn solid">Send message &rarr;</button>
+        <button type="submit" className="btn solid" disabled={status === "sending"}>
+          {status === "sending" ? "Sending..." : "Send message \u2192"}
+        </button>
         <button type="button" className="btn" onClick={sendWhatsApp}>Send on WhatsApp &#8599;</button>
       </div>
-      <p className="ct-note">Sending opens your email app with the message ready to go. Nothing is stored on this site.</p>
+      <div className="ct-status" role="status" aria-live="polite">
+        {status === "sent" && <p className="ok">Message sent. Thank you, I will reply to your email soon.</p>}
+        {status === "error" && (
+          <p className="bad">
+            Sorry, that did not send. <a href={mailtoFallback()}>Email me instead</a> or use WhatsApp.
+          </p>
+        )}
+      </div>
+      <p className="ct-note">Your message is emailed straight to me. Nothing is stored on this site.</p>
     </form>
   );
 }
