@@ -750,3 +750,13 @@ button.wk-stack:focus-visible{outline:2px solid var(--accent);outline-offset:8px
 .ct-status .bad a{color:inherit;text-decoration:underline}
 .ct-actions .btn[disabled]{opacity:.6;cursor:progress}
 .ct-captcha{margin:6px 0 4px;min-height:78px}
+
+/* sticky whatsapp button */
+.wafloat{position:fixed;right:18px;bottom:18px;z-index:70;display:flex;align-items:center;gap:0;height:56px;min-width:56px;padding:0 15px;border-radius:28px;background:#25D366;color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 0 rgba(37,211,102,.5);animation:wapulse 2.8s ease-out infinite;transition:transform .25s var(--ease),background .2s}
+.wafloat svg{width:28px;height:28px;flex:none}
+.wafloat-label{max-width:0;overflow:hidden;white-space:nowrap;font-family:var(--sans);font-weight:600;font-size:15px;transition:max-width .35s var(--ease),margin .35s var(--ease)}
+.wafloat:hover,.wafloat:focus-visible{transform:translateY(-2px);background:#1ebe5b}
+.wafloat:hover .wafloat-label,.wafloat:focus-visible .wafloat-label{max-width:170px;margin-left:10px}
+@keyframes wapulse{0%{box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 0 rgba(37,211,102,.5)}70%,100%{box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 16px rgba(37,211,102,0)}}
+@media(prefers-reduced-motion:reduce){.wafloat{animation:none}}
+@media(max-width:720px){.wafloat{right:12px;bottom:12px;height:52px;min-width:52px;padding:0 12px}.wafloat svg{width:26px;height:26px}.wafloat:hover .wafloat-label{max-width:0;margin-left:0}}

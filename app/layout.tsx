@@ -1,6 +1,7 @@
 import "./globals.css";
 import MobileMenu from "./MobileMenu";
 import MusicPlayer from "./MusicPlayer";
+import WhatsAppButton from "./WhatsAppButton";
 
 export const metadata = {
   metadataBase: new URL("https://abdulhayeedev.com"),
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <MobileMenu />
         <MusicPlayer />
+        <WhatsAppButton />
       </body>
     </html>
   );
