@@ -42,6 +42,8 @@ export const GROUPS: Group[] = [
       site("blog.mint.com", "https://s.wordpress.com/mshots/v1/http%3A%2F%2Fblog.mint.com%2Fblog%2F?w=1200&h=750", ["WordPress"], "http://blog.mint.com/blog/"),
       { name: "WooCommerce store", img: "/thumb-woocommerce.jpg", text: "Store with 50,000+ products, including a custom theme and plugins.", tags: ["WooCommerce", "PHP"] },
       { name: "WordPress AI chatbot plugin", img: "/thumb-chatbot.jpg", text: "Chatbot plugin that answers customer questions on the site.", tags: ["WordPress", "PHP", "AI"] },
+      { name: "Bore and keyway plugin", img: "/thumb-bore.jpg", href: "https://github.com/abdulhayeedev/Custom-Bore-and-Keyway-Plugin-for-WooCommerce", text: "WooCommerce add-on for Arrow Engineering. Customers pick bore machining, keyway size and inch or mm bore entry on the product page, with per-hub pricing.", tags: ["WordPress", "PHP", "WooCommerce"] },
+      { name: "Jobs manager plugin", img: "/thumb-jobs.jpg", href: "https://github.com/abdulhayeedev/Careers-Woocommerce-Plugin", text: "Custom WordPress plugin that adds a Jobs post type and front end for a careers page.", tags: ["WordPress", "PHP"] },
     ],
   },
   {
@@ -59,6 +61,9 @@ export const GROUPS: Group[] = [
       { name: "POS systems", img: "/thumb-pos.jpg", text: "Browser-based point-of-sale tools for small businesses.", tags: ["React", "TypeScript"] },
       { name: "Timesheet app", img: "/thumb-timesheet.jpg", text: "Check-in and check-out tracker on Supabase with row-level security.", tags: ["React", "Supabase"] },
       { name: "Client websites", img: "/thumb-clients.jpg", text: "React and TanStack front ends for small business clients.", tags: ["React", "TanStack"] },
+      { name: "VideoShare", img: "/thumb-videoshare.jpg", href: "https://github.com/abdulhayeedev/VideoShare", text: "Video sharing app with a React, Vite and Redux front end and a Python backend.", tags: ["React", "Redux", "Python"] },
+      { name: "Arrow trade portal", img: "/thumb-tradeportal.jpg", href: "https://github.com/abdulhayeedev/arrow-trade-portal", text: "Next.js starting point for the B2B trade portal at trade.arrowengineering.com.", tags: ["Next.js", "TypeScript", "Tailwind"] },
+      { name: "React ecommerce web app", img: "/thumb-reactshop.jpg", href: "https://github.com/abdulhayeedev/React-Ecommerce-Web-App", text: "Ecommerce storefront built in React.", tags: ["React", "JavaScript"] },
     ],
   },
   {
@@ -82,6 +87,13 @@ export const GROUPS: Group[] = [
       { name: "Rag-based-Chatbot", img: "/thumb-rag.jpg", href: "https://github.com/abdulhayeedev/Rag-based-Chatbot", text: "Retrieval-augmented chatbot over your own documents.", tags: ["Python", "RAG"] },
       { name: "Personal MCP server", img: "/thumb-mcp.jpg", href: "https://github.com/abdulhayeedev/abdul-mcp", text: "This site is also an MCP server that AI assistants can query about me.", tags: ["TypeScript", "MCP"] },
       { name: "WordPress AI chatbot plugin", img: "/thumb-chatbot.jpg", text: "Chatbot plugin that answers customer questions on the site.", tags: ["WordPress", "PHP", "AI"] },
+      { name: "Web scraper with dashboard", img: "/thumb-scraperdash.jpg", href: "https://github.com/abdulhayeedev/Web-Scraper-with-dashboard", text: "Python web scraper with a live Streamlit dashboard.", tags: ["Python", "Streamlit", "Web scraping"] },
+      { name: "Social opinion dashboard", img: "/thumb-opinion.jpg", href: "https://github.com/abdulhayeedev/Social-opinion", text: "Interactive Streamlit app for analysing public opinion on social media.", tags: ["Python", "Streamlit"] },
+      { name: "SQL file splitter", img: "/thumb-sqlsplit.jpg", href: "https://github.com/abdulhayeedev/Sql-Splitter", text: "Python tool that splits a very large .sql file into smaller files.", tags: ["Python", "CLI"] },
+      { name: "Product update pipeline", img: "/thumb-pipeline.jpg", href: "https://github.com/abdulhayeedev/product-update-pipeline", text: "Python pipeline that cleans, processes and prepares product data for website updates.", tags: ["Python", "WooCommerce", "Automation"] },
+      { name: "Coupling matcher", img: "/thumb-coupling.jpg", href: "https://github.com/abdulhayeedev/coupling-matcher", text: "Compares Arrow Engineering flexible couplings with a competitor's listings and builds an HTML report.", tags: ["Python", "HTML", "Web scraping"] },
+      { name: "Audio-visual analysis API", img: "/thumb-avapi.jpg", href: "https://github.com/abdulhayeedev/mobile_visual_be", text: "FastAPI backend that analyses short uploaded videos. Built for a final year project.", tags: ["Python", "FastAPI"] },
+      { name: "Q-learning agent", img: "/thumb-qlearn.jpg", href: "https://github.com/abdulhayeedev/Q-learning-Agent", text: "Reinforcement learning agent in Python.", tags: ["Python", "AI"] },
     ],
   },
 ];
