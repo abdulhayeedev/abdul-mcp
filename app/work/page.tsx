@@ -71,7 +71,7 @@ export default function WorkPage() {
 
         <footer>
           <div className="inner">
-            <span>© 2026 Abdul Hayee / Manchester, UK / Remote worldwide</span>
+            <span>© {new Date().getFullYear()} Abdul Hayee / Manchester, UK / Remote worldwide</span>
             <span>Next.js / TypeScript / Three.js / Vercel</span>
           </div>
         </footer>
